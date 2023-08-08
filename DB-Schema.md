@@ -4,99 +4,93 @@
 | Users       | data type | details                   |
 |-------------|-----------|---------------------------|
 | id          | integer   | not null, primary key     |
-| username    | string    | not null,                 |
-| email       | string    | not null, indexed, unique |
+| username    | string    | not null, unique          |
+| email       | string    | not null, unique          |
 | password    | string    | not null                  |
 | created_at  | datetime  | not null                  |
 | updated-at  | datetime  | not null                  |
 
-| rship name  | table     | back_populates        |
+|ref variable | Model     | back_populates        |
 |-------------|-----------|-----------------------|
-| albums      | albums    | user                  |
-| songs       | songs     | user                  |
-| likes       | likes     | user                  |
-| playlists   | playlist  | user                  |   
+| movies      | Movie     | user                  |
+| reviews     | Review    | user                  |
+| lists       | List      | user                  |
 
 
-## `albums`
+## `movies`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
-| name        | string    | not null              |
-| userId      | integer   | not null, foreign key |
+| user_id     | integer   | not null, foreign key |
+| title       | string(60)| not null              |
+| rating      | string(5) | not null              |
 | art         | string    |                       |
-| artist      | string    | not null              |
+| tagline     |string(100)| not null              |
+| summary     | text      | not null              |
 | year        | integer   | not null              |
-| genre       | string    | not null              |
+| genre       | string(60)| not null              |
+| director    | string(60)| not null              |
+| writer      | string(60)| not null              |
+| cast        | text      | not null              |
+| trailer_url | string(60)|                       |
 | created_at  | datetime  | not null              |
 | updated-at  | datetime  | not null              |
 
-| rship name  | table     | back_populates        |
+|ref variable | Model     | back_populates        |
 |-------------|-----------|-----------------------|
-| user        | users     | albums                |
-| songs       | album     | album                 |
+| user        | User      | movies                |
+| reviews     | Review    | movie                 |
+| lists       | List      | movies                |
 
 
-
-## `songs`
+## `reviews`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
-| song_name   | string    | not null              |
-| userId      | integer   | not null, foreign key |
-| albumId     | integer   | not null, foreign key |
-| duration    | integer   | not null              | (int to convert later?)
+| user_id     | integer   | not null, foreign key |
+| movie_id    | integer   | not null, foreign key |
+| like        | boolean   | not null              |
+| stars       | integer   | not null              |
+| description | text      | not null              |
 | created_at  | datetime  | not null              |
 | updated-at  | datetime  | not null              |
 
-| rship name  | table     | back_populates        |
+| rship name  | Model     | back_populates        |
 |-------------|-----------|-----------------------|
-| user        | users     | songs                 |
-| album       | albums    | songs                 |
-| likes       | likes     | song                  |
+| user        | User      | reviews               |
+| movie       | Movie     | reviews               |
 
 
-## `likes`
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| songId      | integer   | not null, foreign key |
-| userId      | integer   | not null, foreign key |
-
-| rship name  | table     | back_populates        |
-|-------------|-----------|-----------------------|
-| user        | users     | likes                 |
-| song        | songs     | likes                 |
-
-
-## `playlist`
-
+## `lists`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
-| userId      | integer   | not null, foreign key |
-| title       | string    | not null              |
-| art         | string?   |                       |
-| description | string    |                       |
-
-| rship  name | table     | back_populates        |
-|-------------|-----------|-----------------------|
-| user        | users     | playlists             |
-| playlist_songs| playlist_songs | playlist       |
-
-
-
-## `playlist-songs` (Join Table)
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| songId      | integer   | not null, foreign key |
-| playlistId  | integer   | not null, foreign key |
+| user_id     | integer   | not null, foreign key |
+| name        |string(200)| not null              |
+| watchlist   | boolean   | not null              |
+| description | text      |                       |
 | created_at  | datetime  | not null              |
 | updated-at  | datetime  | not null              |
 
-| rship  name | table     | back_populates        |
+| rship name  | Model     | back_populates        |
 |-------------|-----------|-----------------------|
-| user        | users     | playlists             |
-| song        | songs     | playlists             |
-| playlist    | playlists | playlist_songs        |
+| user        | User      | lists                 |
+| movie       | Movie     | lists                 |
 
-Image Goes Here
+
+## `catalogs` (JOIN Table)
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| movie_id    | integer   | not null, foreign key |
+| list_id     | integer   | not null, foreign key |
+
+
+## `Follows (BONUS)` (Join Table)
+| column name       | data type | details               |
+|-------------------|-----------|-----------------------|
+| following_user_id | integer   | not null, foreign key |
+| followed_user_id  | integer   | not null, foreign key |
+
+DB Diagram
+
+<img width="1279" alt="letterboxd-db-diagram" src="https://github.com/Angad-Bhatia/letterboxd-project/assets/128391290/793ed897-1e5e-47ad-9804-97d10f13e74e">
