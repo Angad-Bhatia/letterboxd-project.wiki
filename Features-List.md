@@ -29,11 +29,12 @@ SceneIt, a Letterboxd clone, is a social media website for movie reviews, where 
 * Users should be able to edit list details, and add/remove movies from their lists.
 * Users should be able to delete their lists.
 
-## 5. Bonus Features
+## 5. Following
+* Logged in users can follow and unfollow other users.
+* Logged in users can view their followers and who they follow.
+
+## 6. Bonus Features
 * Search
     * Users should be able to use a search bar to find a specific movie.
 * Mark Seen
     * Users should be able to mark a film as seen without creating a review.
-* Following
-    * Logged in users can follow and unfollow other users.
-    * Logged in users can view their followers and who they follow.
