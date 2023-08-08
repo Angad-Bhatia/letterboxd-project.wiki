@@ -1,14 +1,13 @@
-Welcome to the Group-Project wiki!
 
-## Fortefy Feature List
+## Features List
 
-Fortefy, a Spotify clone, is a website for users to discover and share new music and artists.
+SceneIt, a Letterbox clone, is a social media website for movie reviews, where users can share their opinions of films and discover new ones.
 
 ## 1. New account creation, log in, log out, and guest/demo login
 
 * Users can sign up, log in, and log out.
 * Users can use a demo log in to try the site.
-* Users can't use certain features without logging in (like playlists and user likes, read only for songs and albums).
+* Users can't use certain features without logging in (add movies, create reviews, create/edit lists).
 * Logged in users are directed to their profile page which displays either a list of uploads, playlists, and or likes.
 * Logged out users are directed to a page displaying all public playlists.
 
