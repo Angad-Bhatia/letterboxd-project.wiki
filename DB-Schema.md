@@ -67,9 +67,10 @@
 | id          | integer   | not null, primary key |
 | user_id     | integer   | not null, foreign key |
 | name        |string(200)| not null              |
+| image       | string(60)| not null              |
+| description | text      |                       |
 | watchlist   | boolean   | not null              |
 | favorites   | boolean   | not null              |
-| description | text      |                       |
 | created_at  | datetime  | not null              |
 | updated-at  | datetime  | not null              |
 
