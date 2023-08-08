@@ -22,11 +22,11 @@
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
 | user_id     | integer   | not null, foreign key |
-| title       | string(60)| not null              |
+| title       | string(60)| not null, unique      |
+| art         | string    | not null, unique      |
+| tagline     |string(100)| not null, unique      |
+| summary     | text      | not null, unique      |
 | rating      | string(5) | not null              |
-| art         | string    |                       |
-| tagline     |string(100)| not null              |
-| summary     | text      | not null              |
 | year        | integer   | not null              |
 | genre       | string(60)| not null              |
 | director    | string(60)| not null              |
