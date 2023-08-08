@@ -1,7 +1,7 @@
 
 ## Features List
 
-SceneIt, a Letterbox clone, is a social media website for movie reviews, where users can share their opinions of films and discover new ones.
+SceneIt, a Letterboxd clone, is a social media website for movie reviews, where users can share their opinions of films and discover new ones.
 
 ## 1. New account creation, log in, log out, and guest/demo login
 
