@@ -23,7 +23,7 @@
 | id          | integer   | not null, primary key |
 | user_id     | integer   | not null, foreign key |
 | title       | string(60)| not null, unique      |
-| art         | string    | not null, unique      |
+| art         |string(255)| not null, unique      |
 | tagline     |string(100)| not null, unique      |
 | summary     | text      | not null, unique      |
 | rating      | string(5) | not null              |
@@ -67,7 +67,7 @@
 | id          | integer   | not null, primary key |
 | user_id     | integer   | not null, foreign key |
 | name        |string(200)| not null              |
-| image       | string(60)| not null              |
+| image       |string(255)| not null              |
 | description | text      |                       |
 | watchlist   | boolean   | not null              |
 | favorites   | boolean   | not null              |
