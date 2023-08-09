@@ -68,7 +68,7 @@
 | user_id     | integer   | not null, foreign key |
 | name        |string(200)| not null              |
 | image       |string(255)| not null              |
-| description | text      |                       |
+| description | text      | not null              |
 | watchlist   | boolean   | not null              |
 | favorites   | boolean   | not null              |
 | created_at  | datetime  | not null              |
