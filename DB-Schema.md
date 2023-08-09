@@ -77,7 +77,7 @@
 | rship name  | Model     | back_populates        |
 |-------------|-----------|-----------------------|
 | user        | User      | lists                 |
-| movie       | Movie     | lists                 |
+| movies      | Movie     | lists                 |
 
 
 ## `catalogs` (JOIN Table)
