@@ -32,7 +32,7 @@
 | director    | string(60)| not null              |
 | writer      | string(60)| not null              |
 | cast        | text      | not null              |
-| trailer_url | string(60)|                       |
+| trailer_url |string(100)|                       |
 | created_at  | datetime  | not null              |
 | updated-at  | datetime  | not null              |
 
